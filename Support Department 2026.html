@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Millensys – Manager Dashboard</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #eef2f7;
+      margin: 0;
+      display: flex;
+      color: #222;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 260px;
+      background: linear-gradient(180deg, #0f274b, #1b4e8c);
+      height: 100vh;
+      padding: 35px 20px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+    }
+
+    .sidebar h2 {
+      color: #fff;
+      font-size: 23px;
+      margin: 0;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .sidebar a {
+      color: #dce6ff;
+      text-decoration: none;
+      font-size: 15px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      transition: 0.25s;
+      display: block;
+      font-weight: 500;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      transform: translateX(6px);
+    }
+
+    /* MAIN CONTENT */
+    .content {
+      margin-left: 280px;
+      padding: 40px;
+      width: calc(100% - 280px);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 34px;
+      font-weight: 700;
+      margin-bottom: 30px;
+      color: #1b4e8c;
+    }
+
+    /* TILES */
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .tile {
+      background: #fff;
+      padding: 28px;
+      border-radius: 18px;
+      cursor: pointer;
+      border: 1px solid #e3e8f0;
+      transition: 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .tile:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+    }
+
+    .tile h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #1b4e8c;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* SECTIONS */
+    .section {
+      margin-bottom: 40px;
+      padding: 30px;
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid #e3e8f0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .section h2 {
+      font-size: 22px;
+      margin: 0 0 15px;
+      color: #1b4e8c;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    ul { line-height: 1.8; font-size: 15px; }
+
+    /* BUTTONS */
+    .btn { 
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      color: #fff;
+      transition: 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    /* CATEGORY COLORS */
+    .btn-forms { background: #1b4e8c; }
+    .btn-training { background: #0a8b4b; }
+    .btn-reports { background: #d97a00; }
+    .btn-analytics { background: #6a00b8; }
+
+    .btn:hover { transform: scale(1.05); opacity: 0.95; }
+
+    /* RIPPLE */
+    .btn::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: rgba(255,255,255,0.55);
+      border-radius: 50%;
+      transform: scale(0);
+      opacity: 0;
+      transition: transform 0.6s, opacity 0.4s;
+    }
+
+    .btn:active::after {
+      transform: scale(20);
+      opacity: 1;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+      .content {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>📊 Dashboard</h2>
+  <a href="#hierarchy">Department Hierarchy</a>
+  <a href="#forms">Forms</a>
+  <a href="#training">Training</a>
+  <a href="#reports">Reports</a>
+  <a href="#analytics">Analytics</a>
+</div>
+
+<div class="content">
+  <h1>Manager Requested Reports & References</h1>
+
+  <!-- TILES -->
+  <div class="tiles">
+    <div class="tile"><h3>🏢 Hierarchy</h3><p>Organizational overview</p></div>
+    <div class="tile"><h3>📝 Forms</h3><p>Customer / monthly submissions</p></div>
+    <div class="tile"><h3>🎓 Training</h3><p>Training roadmap & tracking</p></div>
+    <div class="tile"><h3>📑 Reports</h3><p>KPIs, contracts, response logs</p></div>
+    <div class="tile"><h3>📌 Analytics</h3><p>Tickets & analysis</p></div>
+  </div>
+
+  <!-- Hierarchy -->
+  <div class="section" id="hierarchy">
+    <h2>🏢 Department Hierarchy</h2>
+    <a class="btn btn-reports" href="https://docs.google.com/presentation/d/1JAF53cN_TSld2eFsjo6S7FnnfZXToViPBij6dk6LOFA/edit?slide=id.g366d5500274_0_3#slide=id.g366d5500274_0_3" target="_blank">Open Hierarchy File</a>
+  </div>
+
+  <!-- Forms -->
+  <div class="section" id="forms">
+    <h2>📝 Forms & Submissions</h2>
+    <ul>
+      <li><strong>Customer Satisfaction Form</strong></li>
+      <a class="btn btn-forms" href="https://forms.gle/qAVgTVpj7JvQahTk6" target="_blank">Open Form</a>
+
+      <li style="margin-top:20px;"><strong>Monthly System Report</strong></li>
+      <a class="btn btn-forms" href="https://docs.google.com/spreadsheets/d/1AB3otKtf-uTGTyAyCLhH5-PVqEzaPD2rRzKWt0N3klQ/edit?usp=sharing" target="_blank">Open Link</a>
+    </ul>
+  </div>
+
+  <!-- Training -->
+  <div class="section" id="training">
+    <h2>🎓 Training Plan</h2>
+    <a class="btn btn-training" href="https://docs.google.com/spreadsheets/d/19pN_NSe0SX46HclqXz6pooOdXVwIfKitsh3GzUYUONA" target="_blank">Open Training Plan</a>
+  </div>
+
+  <!-- Reports -->
+  <div class="section" id="reports">
+    <h2>📑 Reports</h2>
+    <ul>
+      <li><strong>New Service Contract</strong></li>
+      <a class="btn btn-reports" href="https://millensysegy-my.sharepoint.com/:b:/g/personal/m_hammam_millensys_com/EU6fHmFFuyBCuV_voqFxzVsB6VHQ2fe_Cr7atOVlPYftng?e=atPm3e" target="_blank">Open File</a>
+
+      <li style="margin-top:20px;"><strong>KPI Reports</strong></li>
+      <a class="btn btn-reports" href="https://docs.google.com/spreadsheets/d/1AB3otKtf-uTGTyAyCLhH5-PVqEzaPD2rRzKWt0N3klQ/edit?usp=sharing" target="_blank">Open KPIs</a>
+
+      <li style="margin-top:20px;"><strong>Response Time Report</strong></li>
+      <a class="btn btn-reports" href="https://docs.google.com/spreadsheets/d/1AB3otKtf-uTGTyAyCLhH5-PVqEzaPD2rRzKWt0N3klQ/edit?usp=sharing" target="_blank">Open Response Report</a>
+    </ul>
+  </div>
+
+  <!-- Analytics -->
+  <div class="section" id="analytics">
+    <h2>📌 Department Analytics</h2>
+    <ul>
+      <li>Total Count Of Tickets Per Client</li>
+      <li>Total Count Of Tickets Per Agent</li>
+      <li>Total Count Of Tickets Per Product</li>
+      <li>Total Count Of Tickets Per Status</li>
+
+    </ul>
+    <a class="btn btn-analytics" href="https://millensysonline.net/itop2/pages/UI.php?c%5Bmenu%5D=UserRequest%3AOverview" target="_blank">Open Analytics Package</a>
+  </div>
+</div>
+
+</body>
+</html>
